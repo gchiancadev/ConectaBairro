@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Conecta Bairro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="css.css" rel="stylesheet">
+    <link rel="icon" type="image/png" href="assets/icone-conecta-bairro.png">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="js/api-client.js" defer></script>
+</head>
+
+<body>
+    <header class="menu navbar navbar-expand-md navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="assets/icone-conecta-bairro.png" alt="Logo do Conecta Bairro">
+                <div>Conecta <span>Bairro</span></div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <nav class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="#inicio">Quem Somos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#impacto">Impacto</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#como-funciona">Como Funciona</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+                </ul>
+                <div class="botoes d-flex gap-2">
+                    <a href="login.html" class="btn btn-borda">Entrar</a>
+                    <a href="cadastro-morador.html" class="btn btn-verde">Cadastre-se</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="inicio" id="inicio">
+            <div class="container">
+                <div class="row align-items-center g-4">
+                    <div class="col-md-6">
+                        <h1>Conecte-se ao seu bairro. <span>Fortaleça sua comunidade.</span></h1>
+                        <p>O Conecta Bairro aproxima moradores, trabalhadores e estabelecimentos locais, tornando os serviços do seu bairro mais acessíveis e fortalecendo a economia comunitária.</p>
+                        <div class="d-flex gap-2 mt-4">
+                            <a href="servicos.html" class="btn btn-verde">Explorar serviços</a>
+                            <a href="#impacto" class="btn btn-borda">Saiba mais</a>
+                        </div>
+                        <ul class="destaques">
+                            <li><i class="bi bi-check-circle"></i>Serviços de bairro</li>
+                            <li><i class="bi bi-check-circle"></i>Conexões locais</li>
+                            <li><i class="bi bi-check-circle"></i>Comunidade</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <img src="assets/logo-conecta-bairro.png" alt="Conecta Bairro" class="logo-inicio">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="impacto" id="impacto">
+            <div class="container">
+                <p class="sobretitulo">Nosso impacto</p>
+                <h2>Pessoas impactadas pelo Conecta Bairro</h2>
+                <p class="subtitulo">A cada conexão realizada, fortalecemos laços e geramos oportunidades reais dentro da comunidade.</p>
+
+                <div class="row g-4 justify-content-center">
+                    <div class="col-sm-6 col-md-4">
+                        <article class="indicador">
+                            <i class="bi bi-people"></i>
+                            <div class="traco"></div>
+                            <h3>Trabalhadores Cadastrados</h3>
+                            <p>Profissionais autônomos que encontraram no Conecta Bairro um canal para oferecer seus serviços.</p>
+                        </article>
+                    </div>
+                    <div class="col-sm-6 col-md-4">
+                        <article class="indicador destaque">
+                            <i class="bi bi-briefcase"></i>
+                            <div class="traco"></div>
+                            <h3>Serviços Realizados</h3>
+                            <p>Atendimentos concluídos entre moradores e prestadores da mesma comunidade.</p>
+                        </article>
+                    </div>
+                    <div class="col-sm-6 col-md-4">
+                        <article class="indicador">
+                            <i class="bi bi-geo-alt"></i>
+                            <div class="traco"></div>
+                            <h3>Bairros Atendidos</h3>
+                            <p>Comunidades que já utilizam a plataforma para conectar moradores e serviços locais.</p>
+                        </article>
+                    </div>
+                </div>
+
+                <p class="nota">* Os indicadores serão preenchidos com dados reais ao longo do crescimento da plataforma.</p>
+            </div>
+        </section>
+
+        <section class="como" id="como-funciona">
+            <div class="container">
+                <p class="sobretitulo">Passo a passo</p>
+                <h2>Como funciona?</h2>
+                <p class="subtitulo">Em poucos passos, você já está conectado às melhores opções do seu bairro.</p>
+
+                <div class="row g-4 justify-content-center">
+                    <div class="col-sm-6 col-md-4 passo">
+                        <article class="passo-card passo-1">
+                            <div class="numero">1</div>
+                            <h3>Crie sua conta</h3>
+                            <p>Preencha seus dados e crie sua conta para encontrar serviços ou cadastrar seu estabelecimento.</p>
+                            <div class="barra"></div>
+                        </article>
+                        <i class="bi bi-arrow-right seta" aria-hidden="true"></i>
+                    </div>
+                    <div class="col-sm-6 col-md-4 passo">
+                        <article class="passo-card passo-2">
+                            <div class="numero">2</div>
+                            <h3>Explore ou anuncie</h3>
+                            <p>Moradores buscam serviços por categoria ou localização. Prestadores criam seu perfil e divulgam o que oferecem para quem está perto.</p>
+                            <div class="barra"></div>
+                        </article>
+                        <i class="bi bi-arrow-right seta" aria-hidden="true"></i>
+                    </div>
+                    <div class="col-sm-6 col-md-4 passo">
+                        <article class="passo-card passo-3">
+                            <div class="numero">3</div>
+                            <h3>Conecte-se e avalie</h3>
+                            <p>Entre em contato diretamente com o prestador, combine os detalhes e, após o serviço, deixe sua avaliação para ajudar outros moradores.</p>
+                            <div class="barra"></div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="chamada">
+            <div class="container">
+                <h2>Gostaria de conhecer nosso trabalho?</h2>
+                <p class="descricao">Junte-se à plataforma que está transformando a forma como as comunidades se conectam e crescem juntas.</p>
+                <div class="d-flex gap-2 justify-content-center">
+                    <a href="cadastro-morador.html" class="btn btn-verde">Crie minha conta</a>
+                    <a href="#contato" class="btn btn-borda">Falar conosco</a>
+                </div>
+                <p class="fecho">Moradores, profissionais e estabelecimentos em um só lugar</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape" id="contato">
+        <div class="container d-flex flex-wrap justify-content-between align-items-end gap-3">
+            <div>
+                <a class="marca" href="index.html">
+                    <img src="assets/icone-conecta-bairro.png" alt="Símbolo do Conecta Bairro">
+                    Conecta Bairro
+                </a>
+                <p class="slogan">Conexões que aproximam</p>
+            </div>
+            <nav>
+                <a href="#">Política de Privacidade</a>
+                <a href="#">Termos de Uso</a>
+                <a href="#contato">Contato</a>
+            </nav>
+        </div>
+    </footer>
+
+</body>
+
+</html>

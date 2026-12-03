@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Serviços - Conecta Bairro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="css.css" rel="stylesheet">
+    <link rel="icon" type="image/png" href="assets/icone-conecta-bairro.png">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="js/api-client.js" defer></script>
+</head>
+
+<body>
+    <header class="menu navbar navbar-expand-md navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="assets/icone-conecta-bairro.png" alt="Símbolo do Conecta Bairro">
+                <div>Conecta <span>Bairro</span></div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <nav class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html#inicio">Quem Somos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#impacto">Impacto</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#como-funciona">Como Funciona</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+                </ul>
+                <div class="botoes d-flex gap-2">
+                    <a href="login.html" class="btn btn-borda">Entrar</a>
+                    <a href="cadastro-morador.html" class="btn btn-verde">Cadastre-se</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="catalogo">
+        <aside class="filtros formulario">
+            <p class="sobretitulo">Explorar</p>
+            <h1>Serviços</h1>
+            <p class="apoio">Encontre serviços perto de você</p>
+
+            <form action="#" method="get">
+                <label for="busca" class="form-label">Pesquisar</label>
+                <div class="busca">
+                    <i class="bi bi-search"></i>
+                    <input type="search" id="busca" name="busca" class="form-control" placeholder="Ex.: eletricista, cozinheira...">
+                </div>
+
+                <p class="form-label">Categoria</p>
+                <ul class="categorias">
+                    <li><a href="#" data-cat=""  aria-current="page"><i class="bi bi-grid"></i>Todas as categorias</a></li>
+                    <li><a href="#" data-cat="1"><i class="bi bi-house"></i>Limpeza e Conservação</a></li>
+                    <li><a href="#" data-cat="2"><i class="bi bi-tools"></i>Reparos e Manutenção</a></li>
+                    <li><a href="#" data-cat="3"><i class="bi bi-scissors"></i>Beleza e Estética</a></li>
+                    <li><a href="#" data-cat="4"><i class="bi bi-book"></i>Aulas e Tutoria</a></li>
+                    <li><a href="#" data-cat="5"><i class="bi bi-truck"></i>Fretes e Entregas</a></li>
+                    <li><a href="#" data-cat="6"><i class="bi bi-heart"></i>Cuidados e Saúde</a></li>
+                    <li><a href="#" data-cat="7"><i class="bi bi-cup-hot"></i>Alimentação</a></li>
+                </ul>
+
+                <label for="preco" class="form-label">Faixa de preço</label>
+                <div class="faixa">
+                    <div class="valores"><span>R$ 6</span><span id="preco-max-valor">R$ 23.500</span></div>
+                    <input type="range" id="preco" name="preco" min="6" max="23500" value="23500">
+                    <div class="valores"><span>Mínimo</span><span>Máximo</span></div>
+                </div>
+
+                <button type="submit" class="btn btn-verde">Aplicar Filtros</button>
+            </form>
+        </aside>
+
+        <section class="anuncios">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div>
+                    <h2 id="titulo-categoria">Todos os serviços</h2>
+                    <p class="apoio" id="contagem-servicos">Carregando serviços...</p>
+                </div>
+                <label class="ordenar">Ordenar por:
+                    <select name="ordem">
+                        <option>Mais relevantes</option>
+                        <option>Menor preço</option>
+                        <option>Maior preço</option>
+                    </select>
+                </label>
+            </div>
+
+            <div class="row g-3" id="lista-servicos"></div>
+        </section>
+    </main>
+
+    <footer class="rodape" id="contato">
+        <div class="container d-flex flex-wrap justify-content-between align-items-end gap-3">
+            <div>
+                <a class="marca" href="index.html">
+                    <img src="assets/icone-conecta-bairro.png" alt="Símbolo do Conecta Bairro">
+                    Conecta Bairro
+                </a>
+                <p class="slogan">Conexões que aproximam</p>
+            </div>
+            <nav>
+                <a href="#">Política de Privacidade</a>
+                <a href="#">Termos de Uso</a>
+                <a href="#contato">Contato</a>
+            </nav>
+        </div>
+    </footer>
+
+</body>
+
+</html>

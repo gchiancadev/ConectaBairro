@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Meu Painel - Conecta Bairro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="css.css" rel="stylesheet">
+    <link rel="icon" type="image/png" href="assets/icone-conecta-bairro.png">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="js/api-client.js" defer></script>
+</head>
+
+<body>
+    <header class="menu navbar navbar-expand-md navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="assets/icone-conecta-bairro.png" alt="Símbolo do Conecta Bairro">
+                <div>Conecta <span>Bairro</span></div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <nav class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html#inicio">Quem Somos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#impacto">Impacto</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#como-funciona">Como Funciona</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+                </ul>
+                <div class="botoes d-flex gap-2">
+                    <a href="login.html" class="btn btn-borda">Entrar</a>
+                    <a href="cadastro-morador.html" class="btn btn-verde">Cadastre-se</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="painel container" id="painel">
+        <p class="sobretitulo">Meu painel</p>
+        <h1>Olá, <span id="painel-nome"></span></h1>
+
+        <!-- MORADOR -->
+        <section id="area-morador" class="d-none">
+            <div class="cartao-painel">
+                <h2>Meus orçamentos</h2>
+                <p class="apoio">Acompanhe seus pedidos. Ao fechar o serviço, avalie o prestador.</p>
+                <div id="lista-meus-orcamentos"></div>
+            </div>
+        </section>
+
+        <!-- ESTABELECIMENTO -->
+        <section id="area-estab" class="d-none">
+            <div class="row g-4">
+                <div class="col-lg-5">
+                    <div class="cartao-painel formulario">
+                        <h2>Anunciar serviço</h2>
+                        <form id="form-servico">
+                            <div class="mb-3">
+                                <label class="form-label" for="s-cat">Categoria</label>
+                                <select id="s-cat" name="categoria_id" class="form-select" required><option value="1">Limpeza e Conservação</option><option value="2">Reparos e Manutenção</option><option value="3">Beleza e Estética</option><option value="4">Aulas e Tutoria</option><option value="5">Fretes e Entregas</option><option value="6">Cuidados e Saúde</option><option value="7">Alimentação</option></select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="s-sub">Tipo do serviço</label>
+                                <input id="s-sub" name="subcategoria" class="form-control" placeholder="Ex.: Limpeza Residencial" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="s-tit">Título</label>
+                                <input id="s-tit" name="titulo" class="form-control" placeholder="Ex.: Limpeza de Casa e Apartamento" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="s-desc">Descrição</label>
+                                <textarea id="s-desc" name="descricao" class="form-control" rows="3" required></textarea>
+                            </div>
+                            <div class="row g-3 mb-3">
+                                <div class="col-6">
+                                    <label class="form-label" for="s-preco">Preço inicial (R$)</label>
+                                    <input id="s-preco" name="preco_inicial" class="form-control" inputmode="decimal" placeholder="120" required>
+                                </div>
+                                <div class="col-6">
+                                    <label class="form-label" for="s-bairro">Bairro</label>
+                                    <input id="s-bairro" name="bairro" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="s-cor">Cor do cartão</label>
+                                <select id="s-cor" name="cor_card" class="form-select">
+                                    <option value="cor-1">Azul claro</option>
+                                    <option value="cor-2">Verde</option>
+                                    <option value="cor-3">Azul escuro</option>
+                                    <option value="cor-4">Verde claro</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-verde btn-largo">Publicar anúncio</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="cartao-painel mb-4">
+                        <h2>Meus anúncios</h2>
+                        <div id="lista-meus-servicos"></div>
+                    </div>
+                    <div class="cartao-painel">
+                        <h2>Orçamentos recebidos</h2>
+                        <div id="lista-orcamentos-recebidos"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal fade" id="modal-avaliar" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <form class="modal-content formulario" id="form-avaliar">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5">Concluir e avaliar</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body">
+                    <label class="form-label" for="av-nota">Nota</label>
+                    <select id="av-nota" name="nota" class="form-select mb-3" required>
+                        <option value="5">5 - Excelente</option>
+                        <option value="4">4 - Muito bom</option>
+                        <option value="3">3 - Bom</option>
+                        <option value="2">2 - Regular</option>
+                        <option value="1">1 - Ruim</option>
+                    </select>
+                    <label class="form-label" for="av-com">Comentário (opcional)</label>
+                    <textarea id="av-com" name="comentario" class="form-control" rows="3"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-borda" data-bs-dismiss="modal">Voltar</button>
+                    <button type="submit" class="btn btn-verde">Enviar avaliação</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="rodape" id="contato">
+        <div class="container d-flex flex-wrap justify-content-between align-items-end gap-3">
+            <div>
+                <a class="marca" href="index.html">
+                    <img src="assets/icone-conecta-bairro.png" alt="Símbolo do Conecta Bairro">
+                    Conecta Bairro
+                </a>
+                <p class="slogan">Conexões que aproximam</p>
+            </div>
+            <nav>
+                <a href="#">Política de Privacidade</a>
+                <a href="#">Termos de Uso</a>
+                <a href="#contato">Contato</a>
+            </nav>
+        </div>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,22 @@
+{
+  "name": "conecta-bairro-db",
+  "version": "1.1.0",
+  "description": "Banco de dados SQLite, API REST e servidor do front-end do Conecta Bairro",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node seed.js",
+    "export": "node import-export.js exportar",
+    "import": "node import-export.js importar"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^11.0.0",
+    "cors": "^2.8.5",
+    "es-object-atoms": "^1.1.2",
+    "express": "^4.19.2"
+  }
+}
